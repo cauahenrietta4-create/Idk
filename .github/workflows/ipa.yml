@@ -1,0 +1,14 @@
+name: Gerar IPA
+on: [push, workflow_dispatch]
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen && xcodegen
+      - run: xcodebuild -project ShadowHub.xcodeproj -target ShadowHub -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
+      - run: mkdir Payload && cp -r build/Release-iphoneos/ShadowHub.app Payload/ && zip -r ShadowHub.ipa Payload
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ShadowHub
+          path: ShadowHub.ipa
