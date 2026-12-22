@@ -1,0 +1,16 @@
+name: ShadowHub
+targets:
+  ShadowHub:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [ShadowHub]
+    info:
+      path: ShadowHub/Info.plist
+      properties:
+        CFBundleDisplayName: Shadow Hub
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shadow.hub.ios
+        SWIFT_VERSION: "5.0"
